@@ -1,0 +1,45 @@
+bundle:
+  name: my-databricks-project
+
+# Configure the workspace
+workspace:
+  host: https://{{workspace_host}}
+  root_path: /Users/${workspace.current_user.userName}/.bundle/${bundle.name}/{{bundle.target}}
+
+# Configure bundle artifacts
+artifacts:
+  # Define notebooks to include in the bundle
+  notebooks:
+    path: ./notebooks
+
+# Define deployment targets
+targets:
+  dev:
+    workspace:
+      host: https://{{DATABRICKS_HOST}}
+      root_path: /Users/${workspace.current_user.userName}/.bundle/${bundle.name}/dev
+    mode: development
+    default: true
+
+  staging:
+    workspace:
+      host: https://{{DATABRICKS_HOST}}
+      root_path: /Users/${workspace.current_user.userName}/.bundle/${bundle.name}/staging
+    mode: development
+
+  prod:
+    workspace:
+      host: https://{{DATABRICKS_HOST}}
+      root_path: /Shared/${bundle.name}
+    mode: production
+
+# Define permissions (optional)
+permissions:
+  - level: CAN_MANAGE
+    group_name: data-engineers
+  - level: CAN_VIEW
+    group_name: data-analysts
+
+# Include additional resources
+include:
+  - resources/*.yml

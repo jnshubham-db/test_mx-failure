@@ -1,6 +1,6 @@
 name: 'testConexion'
 
-concurrency: 1
+concurrency: "1"
 
 on: workflow_dispatch
 
@@ -36,7 +36,7 @@ jobs:
 
           echo "Installing Databricks CLI..."
 
-          pip install databricks-cli
+          curl -fsSL https://raw.githubusercontent.com/databricks/setup-cli/main/install.sh | sh
 
       - name: Check Databricks CLI Version
 

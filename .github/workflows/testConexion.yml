@@ -1,0 +1,93 @@
+name: 'testConexion'
+
+concurrency: 1
+
+on: workflow_dispatch
+
+ 
+
+jobs:
+
+  test_connection:
+
+    name: Check Python, Databricks CLI, and Env Vars
+
+    runs-on: ubuntu-latest
+
+    environment: 'test'
+
+ 
+
+    steps:
+
+      - name: Check Python Version
+
+        run: |
+
+          echo "Python Version:"
+
+          which python3 || which python
+
+          python3 --version || python --version
+
+      - name: Install Databricks CLI
+
+        run: |
+
+          echo "Installing Databricks CLI..."
+
+          pip install databricks-cli
+
+      - name: Check Databricks CLI Version
+
+        run: |
+
+          echo "Databricks CLI Version:"
+
+          which databricks
+
+          databricks -v
+
+      - name: Environment / Context
+
+        run: |
+
+          echo "=== Environment Information ==="
+
+          echo "Runner OS: ${{ runner.os }}"
+
+          echo "GitHub Ref: ${{ github.ref }}"
+
+          echo "GitHub SHA: ${{ github.sha }}"
+
+          echo "Target Environment: ${{ vars.env }}"
+
+          echo "Repository: ${{ github.repository }}"
+
+          echo "Actor: ${{ github.actor }}"
+
+          env
+
+      - name: Setup environment variables for DAB
+
+        run: |
+
+          echo "DATABRICKS_AUTH_TYPE=oauth-m2m" >> $GITHUB_ENV
+
+          echo "DATABRICKS_HOST=${{ vars.DATABRICKS_HOST }}" >> $GITHUB_ENV
+
+          echo "DATABRICKS_ACCOUNT_ID=${{ vars.DATABRICKS_ACCOUNT_ID }}" >> $GITHUB_ENV
+
+          echo "DATABRICKS_CLIENT_SECRET=${{ secrets.DATABRICKS_CLIENT_SECRET }}" >> $GITHUB_ENV
+
+          echo "DATABRICKS_CLIENT_ID=${{ vars.CLIENT_ID }}" >> $GITHUB_ENV
+
+      - name: Validate Databricks Bundle
+
+        run: |
+
+          echo "Running databricks bundle validate command..."
+
+          #databricks auth describe
+
+          databricks current-user me
